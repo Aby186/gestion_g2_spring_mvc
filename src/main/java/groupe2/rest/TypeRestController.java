@@ -1,0 +1,48 @@
+package groupe2.rest;
+
+
+import groupe2.entity.Type;
+import groupe2.service.TypeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/type")
+public class TypeRestController {
+
+    @Autowired
+    private TypeService typeService;
+
+    @GetMapping
+    public List<Type>  getList(){
+        List<Type> list =  typeService.findAll();
+        return list;
+    }
+
+    @PostMapping
+    public String save(@RequestBody Type type){
+        typeService.save(type);
+        return "Type ajout avec succes";
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public String delete(@PathVariable Long id){
+        typeService.delete(id);
+        return "Type supprime avec succes";
+    }
+
+    @PutMapping("/edit/{id}")
+    public Type edit(@PathVariable Long id, @RequestBody Type type){
+        Type typeBd = typeService.findById(id);
+        typeBd.setLibelle(type.getLibelle());
+        typeService.save(typeBd);
+
+        return typeBd;
+    }
+
+
+}
